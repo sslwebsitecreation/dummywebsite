@@ -1,0 +1,61 @@
+Here is a simple working eCommerce website code you can use:
+
+index.html
+
+style.css
+body {
+font-family: Arial;
+text-align: center;
+}
+
+#products {
+display: flex;
+justify-content: center;
+gap: 20px;
+}
+
+.product {
+border: 1px solid #ccc;
+padding: 10px;
+width: 150px;
+}
+
+button {
+padding: 5px;
+cursor: pointer;
+}
+
+script.js
+const products = [
+{ id: 1, name: "T-Shirt", price: 500 },
+{ id: 2, name: "Shoes", price: 1500 },
+{ id: 3, name: "Watch", price: 2000 }
+];
+
+const productDiv = document.getElementById("products");
+const cartList = document.getElementById("cart");
+
+let cart = [];
+
+products.forEach(p => {
+const div = document.createElement("div");
+div.className = "product";
+div.innerHTML = `     <h3>${p.name}</h3>     <p>₹${p.price}</p>     <button onclick="addToCart(${p.id})">Add</button>
+  `;
+productDiv.appendChild(div);
+});
+
+function addToCart(id) {
+const item = products.find(p => p.id === id);
+cart.push(item);
+renderCart();
+}
+
+function renderCart() {
+cartList.innerHTML = "";
+cart.forEach(item => {
+const li = document.createElement("li");
+li.textContent = `${item.name} - ₹${item.price}`;
+cartList.appendChild(li);
+});
+}
